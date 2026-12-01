@@ -22,6 +22,7 @@ A few packages also have a project of their own (`STANDALONE=yes` in
 | herdr | [herdrdev/herdr](https://github.com/herdrdev/herdr) | |
 | herdr-app | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | |
 | herdr-core | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | |
+| jellium-desktop | [andrewrabert/jellium-desktop](https://github.com/andrewrabert/jellium-desktop) (git snapshot, no upstream releases; bump by hand) | |
 | kubie | [kubie-org/kubie](https://github.com/kubie-org/kubie) | |
 | logcli | [grafana/loki](https://github.com/grafana/loki) (only the logcli command) | |
 | obsidian | [obsidianmd/obsidian-releases](https://github.com/obsidianmd/obsidian-releases) (repackaged official binary, proprietary) | |
