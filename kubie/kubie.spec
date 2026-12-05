@@ -3,7 +3,7 @@
 %global debug_package %{nil}
 
 Name:           kubie
-Version:        0.28.0
+Version:        0.28.1
 Release:        1%{?dist}
 Summary:        More powerful alternative to kubectx and kubens
 
@@ -60,5 +60,8 @@ target/release/%{name} generate-completion zsh > %{buildroot}%{zsh_completions_d
 %{zsh_completions_dir}/_%{name}
 
 %changelog
+* Sat Dec 05 2026 github-actions <github-actions@users.noreply.github.com> - 0.28.1-1
+- Update to 0.28.1
+
 * Wed Nov 11 2026 oytal COPR <noreply@localhost> - 0.28.0-1
 - Initial COPR package
