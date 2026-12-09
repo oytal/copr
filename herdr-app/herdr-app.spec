@@ -4,7 +4,7 @@
 %global debug_package %{nil}
 
 Name:           herdr-app
-Version:        0.1.20
+Version:        0.1.21
 Release:        1%{?dist}
 Summary:        Herdr desktop app: terminals and coding agents that keep running
 
@@ -97,6 +97,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/scalable/apps/%{name}.svg
 
 %changelog
+* Wed Dec 09 2026 github-actions <github-actions@users.noreply.github.com> - 0.1.21-1
+- Update to 0.1.21
+
 * Fri Dec 04 2026 github-actions <github-actions@users.noreply.github.com> - 0.1.20-1
 - Update to 0.1.20
 
