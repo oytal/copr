@@ -1,11 +1,11 @@
 # Rust GUI (gpui) linking libghostty-vt, which build.rs compiles with Zig from
-# the vendor/ghostty git submodule. Cargo, Zig and %%prep (the submodule)
-# download at build time, so the COPR project needs ENABLE_NET=on.
+# the vendor/ghostty git submodule. Cargo, the zig 0.16 binary and %%prep (the
+# submodule) download at build time, so the COPR project needs ENABLE_NET=on.
 %global debug_package %{nil}
 
 Name:           herdr-app
 Version:        0.1.21
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Herdr desktop app: terminals and coding agents that keep running
 
 # herdr-app is Apache-2.0; vendored gpui, taffy and libghostty-vt are
@@ -21,7 +21,6 @@ BuildRequires:  cargo
 BuildRequires:  rust
 BuildRequires:  cargo-rpm-macros
 BuildRequires:  gcc
-BuildRequires:  zig >= 0.16
 # bindgen for ghostty-sys
 BuildRequires:  clang-devel
 BuildRequires:  pkgconfig(xcb)
@@ -58,8 +57,23 @@ mkdir -p vendor/ghostty
 curl -fsSL --retry 3 https://github.com/ghostty-org/ghostty/archive/$ghostty.tar.gz |
   tar -xz --strip-components=1 -C vendor/ghostty
 
+# Ghostty pins the zig minor version (it errors on any other major/minor), and
+# rawhide (fc46) ships zig 0.17 while the vendored ghostty requires 0.16. Fetch
+# the exact 0.16.0 binary, like GOTOOLCHAIN does for Go, so every target gets
+# the version the build needs. The system zig BuildRequires is dropped.
+mkdir -p zig
+%ifarch x86_64
+curl -fsSL --retry 3 https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz |
+  tar -xJ --strip-components=1 -C zig
+%else
+curl -fsSL --retry 3 https://ziglang.org/download/0.16.0/zig-aarch64-linux-0.16.0.tar.xz |
+  tar -xJ --strip-components=1 -C zig
+%endif
+
 %build
 export CARGO_HOME=%{_builddir}/cargo
+# ghostty-sys reads ZIG and runs it for the vendored ghostty build
+export ZIG=%{_builddir}/%{name}-%{version}/zig/zig
 export ZIG_GLOBAL_CACHE_DIR=%{_builddir}/zig-cache
 # Fedora sets -Cstrip=none (for debuginfo); strip here since debuginfo is off
 export RUSTFLAGS="%{build_rustflags} -Cstrip=symbols"
@@ -97,6 +111,10 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/scalable/apps/%{name}.svg
 
 %changelog
+* Wed Dec 09 2026 oytal COPR <noreply@localhost> - 0.1.21-2
+- rawhide (fc46) ships zig 0.17 but the vendored ghostty requires zig 0.16;
+  fetch the 0.16.0 binary in %%prep and point ZIG at it
+
 * Wed Dec 09 2026 github-actions <github-actions@users.noreply.github.com> - 0.1.21-1
 - Update to 0.1.21
 
