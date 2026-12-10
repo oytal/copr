@@ -19,6 +19,7 @@ A few packages also have a project of their own (`STANDALONE=yes` in
 | claude | [anthropics/claude-code](https://github.com/anthropics/claude-code) (repackaged official binary, proprietary) | |
 | claude-desktop | [claude.ai/download](https://claude.ai/download) (repackaged official .deb, proprietary; bump by hand) | |
 | cliamp | [bjarneo/cliamp](https://github.com/bjarneo/cliamp) | `oytal/cliamp` |
+| gcx | [grafana/gcx](https://github.com/grafana/gcx) | |
 | herdr | [herdrdev/herdr](https://github.com/herdrdev/herdr) | |
 | herdr-app | [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) | |
 | herdr-core | [herdrdev/herdr-core](https://github.com/herdrdev/herdr-core) | |
