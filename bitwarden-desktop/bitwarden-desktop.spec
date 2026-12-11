@@ -15,7 +15,7 @@
 %endif
 
 Name:           bitwarden-desktop
-Version:        2026.11.0
+Version:        2026.11.1
 Release:        1%{?dist}
 Summary:        Desktop client for the Bitwarden password manager
 
@@ -113,6 +113,9 @@ test -f %{buildroot}%{_libdir}/bitwarden/desktop_proxy
 %{_datadir}/polkit-1/actions/com.bitwarden.desktop.policy
 
 %changelog
+* Fri Dec 11 2026 github-actions <github-actions@users.noreply.github.com> - 2026.11.1-1
+- Update to 2026.11.1
+
 * Fri Nov 20 2026 github-actions <github-actions@users.noreply.github.com> - 2026.11.0-1
 - Update to 2026.11.0
 
