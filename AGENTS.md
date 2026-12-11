@@ -120,6 +120,11 @@ inside a `registry.fedoraproject.org/fedora:<rel>` container (or just
   reuses a base image, so repeated builds are fast; build in parallel
   inside a spec where steps are independent (see `bitwarden-desktop`).
 - Add the package to the table in `README.md`.
+- After a new package is published (merged and its COPR build succeeded),
+  clean up the local machine:
+  `rm -rf <pkg>/.build`, `podman unshare rm -rf /var/tmp/copr-test-build`
+  (or `$BUILD_ROOT`) and `podman image prune --all --force`. Skip this while
+  another test build is running (`podman ps`): it shares the cache.
 - Finish by saying what you committed (branch and hash), what you pushed
   or started (PR, COPR build ids), and the owner's remaining manual step,
   if any: for a newly created `STANDALONE` project add the webhook.
