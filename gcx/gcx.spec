@@ -4,7 +4,7 @@
 %global goipath github.com/grafana/gcx
 
 Name:           gcx
-Version:        1.10.0
+Version:        1.11.0
 Release:        1%{?dist}
 Summary:        CLI for managing Grafana and Grafana Cloud resources
 
@@ -65,5 +65,8 @@ export GCX_TELEMETRY=disabled GCX_NO_UPDATE_NOTIFIER=1
 %{fish_completions_dir}/%{name}.fish
 
 %changelog
+* Tue Dec 15 2026 github-actions <github-actions@users.noreply.github.com> - 1.11.0-1
+- Update to 1.11.0
+
 * Thu Dec 10 2026 oytal COPR <noreply@localhost> - 1.10.0-1
 - Initial COPR package
