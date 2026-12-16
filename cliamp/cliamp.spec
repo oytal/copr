@@ -4,7 +4,7 @@
 %global goipath github.com/bjarneo/cliamp
 
 Name:           cliamp
-Version:        3.0.1
+Version:        3.0.2
 Release:        1%{?dist}
 Summary:        Retro terminal music player inspired by Winamp 2.x
 
@@ -73,6 +73,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/512x512/apps/%{name}.png
 
 %changelog
+* Wed Dec 16 2026 github-actions <github-actions@users.noreply.github.com> - 3.0.2-1
+- Update to 3.0.2
+
 * Tue Dec 15 2026 github-actions <github-actions@users.noreply.github.com> - 3.0.1-1
 - Update to 3.0.1
 
