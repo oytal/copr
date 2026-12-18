@@ -5,7 +5,7 @@
 %global __brp_mangle_shebangs %{nil}
 
 Name:           claude
-Version:        2.1.352
+Version:        2.1.353
 Release:        1%{?dist}
 Summary:        Claude Code, Anthropic's agentic coding tool for the terminal
 
@@ -54,6 +54,9 @@ install -Dpm 0755 claude %{buildroot}%{_bindir}/claude
 %{_bindir}/claude
 
 %changelog
+* Fri Dec 18 2026 github-actions <github-actions@users.noreply.github.com> - 2.1.353-1
+- Update to 2.1.353
+
 * Thu Dec 17 2026 github-actions <github-actions@users.noreply.github.com> - 2.1.352-1
 - Update to 2.1.352
 
