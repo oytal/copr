@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           starship
-Version:        1.28.0
+Version:        1.28.1
 Release:        1%{?dist}
 Summary:        Minimal, fast and customizable prompt for any shell
 
@@ -56,6 +56,9 @@ install -d %{buildroot}%{_datadir}/fish/vendor_completions.d
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Sat Dec 19 2026 github-actions <github-actions@users.noreply.github.com> - 1.28.1-1
+- Update to 1.28.1
+
 * Sun Dec 06 2026 github-actions <github-actions@users.noreply.github.com> - 1.28.0-1
 - Update to 1.28.0
 
