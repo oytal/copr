@@ -8,8 +8,8 @@
 %global __requires_exclude ^(libffmpeg|libEGL|libGLESv2|libvk_swiftshader|libvulkan)\\.so.*$
 
 Name:           obsidian
-Version:        1.15.1
-Release:        2%{?dist}
+Version:        1.16.2
+Release:        1%{?dist}
 Summary:        Knowledge base that works on top of a folder of Markdown files
 
 # Obsidian is proprietary, free for personal and commercial use. The license
@@ -76,6 +76,9 @@ test -f %{buildroot}%{_libdir}/obsidian/resources/app.asar
 %{_datadir}/icons/hicolor/512x512/apps/obsidian.png
 
 %changelog
+* Tue Dec 22 2026 github-actions <github-actions@users.noreply.github.com> - 1.16.2-1
+- Update to 1.16.2
+
 * Mon Nov 16 2026 oytal COPR <noreply@localhost> - 1.15.1-2
 - List both architectures' tarballs as sources: COPR downloads sources once
   for all chroots, so the aarch64 build had no tarball
