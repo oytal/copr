@@ -5,7 +5,7 @@
 %global debug_package %{nil}
 
 Name:           openlogi
-Version:        0.9.0
+Version:        0.9.1
 Release:        1%{?dist}
 Summary:        Local-first alternative to Logitech Options+ for HID++ devices
 
@@ -118,5 +118,8 @@ fi
 %{_datadir}/icons/hicolor/*/apps/openlogi.png
 
 %changelog
+* Wed Dec 30 2026 github-actions <github-actions@users.noreply.github.com> - 0.9.1-1
+- Update to 0.9.1
+
 * Wed Nov 11 2026 oytal COPR <noreply@localhost> - 0.9.0-1
 - Initial COPR package
